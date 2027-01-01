@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LEARN TOPPER - Unacademy</title>
+<meta name="description" content="Browse Unacademy goals, teachers, and courses, and play or download direct .webm lectures and PDFs.">
+<script>
+(function(){
+  if (new URLSearchParams(location.search).get("header") === "none") document.documentElement.classList.add("hide-header");
+  try {
+    const s = localStorage.getItem("lt_theme");
+    const d = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    if (s === "dark" || (!s && d)) document.documentElement.setAttribute("data-theme", "dark");
+  } catch {}
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6f8;--surface:#fff;--surface2:#f8fafc;--border:#e2e8f0;--border2:#cbd5e1;--accent:#f59e0b;--adim:rgba(245,158,11,.12);--accent2:#3b82f6;--accent3:#d97706;--green:#10b981;--text:#0f172a;--muted:#64748b;--soft:#475569;--card:#fff;--hover:#fffbeb;--hdr:rgba(255,255,255,.88);--ov:rgba(255,255,255,.92);--pdf:#059669;--sm:0 2px 8px -2px rgba(0,0,0,.06);--md:0 8px 24px -4px rgba(0,0,0,.09)}
+:root[data-theme="dark"]{--bg:#0b1120;--surface:#111827;--surface2:#1e293b;--border:#1e293b;--border2:#334155;--adim:rgba(245,158,11,.18);--accent2:#60a5fa;--accent3:#fbbf24;--text:#f1f5f9;--muted:#94a3b8;--soft:#cbd5e1;--card:#111827;--hover:#1c2436;--hdr:rgba(17,24,39,.88);--ov:rgba(15,23,42,.88);--pdf:#34d399;--sm:0 2px 10px -2px rgba(0,0,0,.45);--md:0 10px 28px -4px rgba(0,0,0,.6)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;min-height:100vh;overflow-x:hidden;transition:background .2s,color .2s}
+.hide-header header{display:none}.hide-header #main{min-height:100vh;padding-top:24px}
+#sbo{position:fixed;inset:0;background:rgba(15,23,42,.6);backdrop-filter:blur(4px);z-index:200;opacity:0;pointer-events:none;transition:opacity .25s}
+#sbo.active{opacity:1;pointer-events:all}
+#sb{position:fixed;top:0;left:0;width:290px;height:100%;background:var(--surface);border-right:1px solid var(--border);z-index:300;transform:translateX(-100%);transition:transform .3s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column}
+#sb::before{content:'';height:4px;background:linear-gradient(90deg,var(--accent),var(--accent3))}
+#sb.open{transform:translateX(0);box-shadow:12px 0 40px rgba(0,0,0,.15)}
+.sb-logo{padding:24px 20px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:14px}
+.brand-img{width:46px;height:46px;border-radius:12px;object-fit:cover;border:2px solid var(--accent)}
+.sb-logo h2{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:2px;color:var(--accent);line-height:1}
+.sb-logo p{font-size:.7rem;color:var(--muted);letter-spacing:1px;font-weight:700}
+.sb-nav{padding:12px 0}
+.sb-lnk,.sb-tg{display:flex;align-items:center;gap:12px;padding:13px 22px;color:var(--soft);text-decoration:none;font-size:1rem;font-weight:700;cursor:pointer;border-left:4px solid transparent;transition:all .2s}
+.sb-lnk:hover,.sb-lnk.active{color:var(--accent3);border-left-color:var(--accent);background:var(--hover)}
+.sb-tg:hover{color:#0ea5e9;border-left-color:#0ea5e9;background:rgba(14,165,233,.08)}
+.sb-lnk svg,.sb-tg svg{width:20px;height:20px;flex-shrink:0}
+.sb-badge{margin-left:auto;background:var(--accent);color:#fff;font-size:.75rem;padding:2px 8px;border-radius:20px;min-width:24px;text-align:center}
+.sb-state{margin-left:auto;font-size:.72rem;font-family:'Space Mono',monospace;color:var(--muted)}
+.sb-div{height:1px;background:var(--border);margin:10px 22px}
+header{position:sticky;top:0;background:var(--hdr);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);z-index:100;padding:0 18px}
+.hi{max-width:1200px;margin:0 auto;display:flex;align-items:center;height:68px;gap:16px}
+#hbg{background:none;border:none;cursor:pointer;padding:8px;display:flex;flex-direction:column;gap:5px}
+#hbg span{display:block;width:24px;height:3px;background:var(--text);border-radius:3px}
+.hb{flex:1;display:flex;align-items:center;gap:12px}
+.hb-logo{width:36px;height:36px;border-radius:8px;object-fit:cover}
+.hb h1{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:3px;line-height:1}
+.hb p{font-size:.65rem;color:var(--muted);letter-spacing:1.2px;font-weight:700}
+#theme-toggle{background:var(--surface2);border:1px solid var(--border2);color:var(--text);width:40px;height:40px;border-radius:12px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#theme-toggle:hover{border-color:var(--accent);color:var(--accent3)}
+#theme-toggle svg{width:19px;height:19px}
+#main{max-width:1200px;margin:0 auto;padding:28px 18px;min-height:calc(100vh - 68px)}
+.sw{position:relative;margin-bottom:26px}
+.sw input{width:100%;background:var(--surface);border:2px solid var(--border);color:var(--text);padding:14px 46px;border-radius:14px;font-size:1.05rem;font-family:inherit;font-weight:600;outline:none;box-shadow:var(--sm)}
+.sw input:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(245,158,11,.15)}
+.sil{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.scl{position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--muted);cursor:pointer;font-size:1.1rem;padding:6px;display:none}
+.scl.vis{display:block}
+.slb{font-size:.75rem;font-weight:700;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-bottom:18px;display:flex;align-items:center;gap:12px}
+.slb::after{content:'';flex:1;height:2px;background:var(--border)}
+.gg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gc{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;cursor:pointer;min-height:78px;display:flex;align-items:center;gap:12px;box-shadow:var(--sm);transition:all .2s}
+.gc:hover{border-color:var(--accent);background:var(--hover);transform:translateY(-2px);box-shadow:var(--md)}
+.gi{font-size:1.5rem}.gc span{font-size:1rem;font-weight:700}
+.tg{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.tc{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;cursor:pointer;display:flex;align-items:center;gap:14px;box-shadow:var(--sm);transition:all .2s}
+.tc:hover{border-color:var(--accent);background:var(--hover);transform:translateY(-2px);box-shadow:var(--md)}
+.tav{width:66px;height:66px;border-radius:50%;object-fit:cover;border:2px solid var(--border);flex-shrink:0;background:var(--surface2)}
+.tinfo{flex:1;min-width:0}
+.tinfo h3{font-size:1.08rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tinfo p{font-size:.82rem;color:var(--soft);font-weight:600}
+.tfol{font-size:.72rem;color:var(--accent3);font-family:'Space Mono',monospace;margin-top:6px;display:inline-block;background:var(--adim);padding:2px 8px;border-radius:6px}
+.ph{display:flex;flex-direction:column;align-items:center;text-align:center;padding:28px 0 24px;margin-bottom:24px;border-bottom:1px solid var(--border)}
+.pring{width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent3));padding:4px;margin-bottom:16px}
+.pring img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:var(--surface);border:3px solid var(--surface)}
+.pname{font-family:'Bebas Neue',sans-serif;font-size:2.3rem;letter-spacing:2px}
+.pintro{font-size:.95rem;color:var(--soft);max-width:600px;margin-top:6px}
+.tabs{display:flex;gap:8px;background:var(--border);border-radius:12px;padding:6px;margin-bottom:24px}
+.tb{flex:1;padding:11px 0;background:none;border:none;color:var(--muted);font-family:inherit;font-size:1rem;font-weight:700;cursor:pointer;border-radius:8px}
+.tb.active{background:var(--surface);color:var(--accent3);box-shadow:var(--sm)}
+.cg,.mcg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cc,.mcard{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;cursor:pointer;position:relative;box-shadow:var(--sm);transition:all .2s}
+.cc:hover,.mcard:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:var(--md)}
+.cth,.mth{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--surface2)}
+.ci,.minfo{padding:14px}.ci h3,.minfo h3{font-size:1rem;font-weight:700;line-height:1.35;margin-bottom:6px}
+.cm{font-size:.72rem;color:var(--muted);font-family:'Space Mono',monospace}
+.acb{position:absolute;top:10px;right:10px;background:var(--ov);border:1px solid var(--border);color:var(--text);padding:5px 12px;border-radius:20px;font-size:.75rem;font-family:inherit;font-weight:700;cursor:pointer}
+.acb.saved{background:var(--green);border-color:var(--green);color:#fff}
+.mrm{position:absolute;top:10px;right:10px;background:var(--ov);border:1px solid rgba(239,68,68,.4);color:#ef4444;width:32px;height:32px;border-radius:50%;cursor:pointer}
+.mrm:hover{background:#ef4444;color:#fff}
+.ll{display:flex;flex-direction:column;gap:12px}
+.lc{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 20px;box-shadow:var(--sm);transition:all .2s}
+.lc:hover{border-color:var(--accent);background:var(--hover)}
+.lnum{font-size:.7rem;color:var(--accent3);font-family:'Space Mono',monospace;font-weight:700;margin-bottom:6px}
+.lt{font-size:1.1rem;font-weight:700;margin-bottom:8px}
+.lm{font-size:.78rem;color:var(--muted);font-family:'Space Mono',monospace;margin-bottom:14px}
+.la{display:flex;gap:10px;flex-wrap:wrap}
+.bw,.bp,.bpdf{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:11px;font-family:inherit;font-size:.92rem;font-weight:700;cursor:pointer;text-decoration:none;transition:all .2s}
+.bw{background:linear-gradient(135deg,var(--accent),var(--accent3));color:#fff;border:none}
+.bp{background:var(--surface);color:var(--accent2);border:2px solid var(--accent2)}
+.bp:hover{background:var(--accent2);color:#fff}
+.bpdf{background:var(--surface);color:var(--pdf);border:2px solid var(--green)}
+.bpdf:hover{background:var(--green);color:#fff}
+.bb{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:2px solid var(--border);color:var(--soft);padding:9px 18px;border-radius:11px;cursor:pointer;font-family:inherit;font-size:.95rem;font-weight:700;margin-bottom:18px}
+.bb:hover{border-color:var(--accent);color:var(--accent3)}
+.mch{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.mcc{font-size:.78rem;color:var(--accent3);font-family:'Space Mono',monospace;background:var(--adim);padding:5px 14px;border-radius:20px}
+.bc{display:flex;align-items:center;gap:8px;font-size:.78rem;color:var(--muted);margin-bottom:18px;flex-wrap:wrap;font-family:'Space Mono',monospace}
+.bc a{color:var(--accent3);cursor:pointer}
+.lmw{text-align:center;margin-top:26px}
+.lmb{background:var(--surface);border:2px solid var(--border);color:var(--text);padding:12px 32px;border-radius:12px;font-family:inherit;font-size:1rem;font-weight:700;cursor:pointer}
+.lmb:hover{border-color:var(--accent);color:var(--accent3)}
+#vm{position:fixed;inset:0;background:#0f172a;z-index:1000;display:none;flex-direction:column}
+#vm.active{display:flex}
+#vtb{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;background:#020617;border-bottom:1px solid #1e293b}
+#vtitle{font-size:.88rem;color:#f8fafc;font-family:'Space Mono',monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(100vw - 72px)}
+#vcl{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer}
+#vmi{flex:1;background:#000;display:flex;align-items:center;justify-content:center}
+#vplayer{width:100%;height:100%;max-height:calc(100vh - 60px);outline:none;background:#000}
+.spin{width:44px;height:44px;border:4px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:sp .8s linear infinite;margin:70px auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+.empty,.nr{text-align:center;padding:60px 16px;color:var(--muted);font-size:1rem;font-weight:600;grid-column:1/-1}
+.eic{font-size:2.6rem;margin-bottom:12px}
+@media(max-width:768px){.gg,.cg,.mcg{grid-template-columns:repeat(2,1fr)}.tg{grid-template-columns:1fr}}
+@media(max-width:480px){.gg,.cg,.mcg{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="sbo" onclick="closeSB()"></div>
+<aside id="sb">
+  <div class="sb-logo">
+    <img src="https://teamleakage.in/logo.png" alt="TeamLeakage" class="brand-img" onerror="this.style.display='none'">
+    <div><h2>LEARN TOPPER</h2><p>STUDY SMARTER</p></div>
+  </div>
+  <nav class="sb-nav">
+    <a class="sb-tg" href="https://t.me/TeamLeakage" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.26 13.523l-2.956-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.884.036z"/></svg>
+      Join Telegram
+    </a>
+    <div class="sb-div"></div>
+    <div class="sb-lnk" id="sbl-home" onclick="showView('home');closeSB()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Home
+    </div>
+    <div class="sb-lnk" id="sbl-mc" onclick="showView('mycourses');closeSB()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+      My Courses <span class="sb-badge" id="sbbadge">0</span>
+    </div>
+    <div class="sb-div"></div>
+    <div class="sb-lnk" role="button" tabindex="0" onclick="toggleTheme()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleTheme();}">
+      <svg id="sb-theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"></svg>
+      Dark Mode <span class="sb-state" id="sb-theme-state">OFF</span>
+    </div>
+  </nav>
+</aside>
+
+<header>
+  <div class="hi">
+    <button id="hbg" onclick="toggleSB()" aria-label="Menu"><span></span><span></span><span></span></button>
+    <div class="hb">
+      <img src="https://teamleakage.in/logo.png" alt="" class="hb-logo" onerror="this.style.display='none'">
+      <div><h1>UNACADEMY</h1><p>Powered by TeamLeakage</p></div>
+    </div>
+    <button id="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle dark mode">
+      <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <div id="view-home">
+    <div class="sw">
+      <span class="sil">🔍</span>
+      <input type="text" id="gsearch" placeholder="Search goals... JEE, NEET, UPSC, SSC..." oninput="filterGoals(this)">
+      <button class="scl" id="gcl" onclick="clrGoal()">✕</button>
+    </div>
+    <p class="slb">Select Your Goal</p>
+    <div class="gg" id="gg"></div>
+  </div>
+
+  <div id="view-teachers" style="display:none">
+    <button class="bb" onclick="showView('home')">← Back to Goals</button>
+    <div class="bc" id="bc-t"></div>
+    <div class="sw">
+      <span class="sil">🔍</span>
+      <input type="text" id="tsearch" placeholder="Search teachers by name or subject..." oninput="filterTeachers(this)">
+      <button class="scl" id="tcl" onclick="clrTeacher()">✕</button>
+    </div>
+    <p class="slb">Choose a Teacher</p>
+    <div class="tg" id="tg"></div>
+    <div class="lmw" id="tlm" style="display:none"><button class="lmb" onclick="fetchT()">Load More Teachers</button></div>
+  </div>
+
+  <div id="view-profile" style="display:none">
+    <button class="bb" onclick="showView('teachers')">← Back to Teachers</button>
+    <div class="bc" id="bc-p"></div>
+    <div class="ph" id="ph"></div>
+    <div class="tabs">
+      <button class="tb active" id="tp" onclick="switchTab('popular')">▶ POPULAR</button>
+      <button class="tb" id="tl" onclick="switchTab('latest')">🕓 LATEST</button>
+    </div>
+    <div class="cg" id="cg"></div>
+  </div>
+
+  <div id="view-lectures" style="display:none">
+    <button class="bb" id="lbb" onclick="showView('profile')">← Back to Courses</button>
+    <div class="bc" id="bc-l"></div>
+    <div class="ll" id="ll"></div>
+  </div>
+
+  <div id="view-mycourses" style="display:none">
+    <button class="bb" onclick="showView('home')">← Back to Home</button>
+    <div class="mch"><p class="slb" style="margin:0">My Saved Courses</p><span class="mcc" id="mclbl">0 courses</span></div>
+    <div class="mcg" id="mcg"></div>
+  </div>
+</main>
+
+<div id="vm">
+  <div id="vtb"><div id="vtitle"></div><button id="vcl" onclick="closeVid()">✕</button></div>
+  <div id="vmi"><video id="vplayer" controls autoplay playsinline></video></div>
+</div>
+
+<script>
+const WORKER = "https://unc.lrnt.workers.dev";
+const GOALS = {
+  KSCGY:["UPSC Civil Services (IAS)","🏛️"],TMUVD:["JEE Main & Advanced","⚗️"],YOTUH:["NEET UG","🧬"],VLEMN:["SSC Exams","📋"],
+  MAFGF:["GRE","🌍"],XNDUS:["CAT","📊"],TEWDQ:["NTA UGC NET","🎓"],RTPSX:["Bank Exams","🏦"],
+  BBKWG:["CA (Chartered Accountancy)","💼"],MRZFY:["Law Entrance Exams","⚖️"],DZVHL:["IELTS","🗣️"],GWDPV:["MP PSC","🗺️"],
+  GNFFE:["Maharashtra PSC","🗺️"],FHWHO:["Punjab PSC","🗺️"],QJEJG:["Railway Exams","🚂"],SCANJ:["Rajasthan PSC","🗺️"],
+  XCTVJ:["UP PSC / UPSSSC","🗺️"],EWFJR:["English Language","🔤"],NJHPJ:["Campus Placements","💻"],SUVLV:["Class 9","📚"],
+  GSZGO:["Class 10","📚"],GWDPZ:["Class 11","📚"],DOZGI:["Personal Development","🌟"],ZISFF:["Tamil Nadu PSC","🗺️"],
+  TUNWK:["CDS / AFCAT / CAPF","🪖"],LGQVU:["GMAT","📈"],PESHE:["GATE","⚙️"],LVECA:["Karnataka PSC","🗺️"],
+  QKHZF:["AP PSC / Telangana PSC","🗺️"],NVLIA:["GATE - CSIT, DSAI","⚙️"],ZIUBD:["Kerala PSC","🗺️"],RJVOD:["Gujarat PSC","🗺️"],
+  UQCMN:["West Bengal PSC","🗺️"],JJTHM:["DSSSB","🏙️"],BIZXQ:["CSIR UGC NET","🔬"],QOIVT:["BPSC","🗺️"],
+  GMXMZ:["TET","👩‍🏫"],IFKUZ:["UPTET","👩‍🏫"],PLWCX:["Class 12 Board","📚"],XTKHH:["OPSC","🗺️"],
+  ZKXEQ:["Haryana PSC","🗺️"],EGKYI:["Jammu & Kashmir PSC","🗺️"],SIFWL:["IIT JAM","🔭"],SDDOC:["NEET PG","🩺"],
+  WXKBF:["MP TET","👩‍🏫"],AELON:["Jharkhand PSC","🗺️"],DOKOV:["Programming","💻"],MCRYW:["Company Secretary","📑"],
+  SWBEI:["Rajasthan TET","👩‍🏫"],WJWZU:["Haryana TET","👩‍🏫"],DANNJ:["NDA / Airforce X-Y / Navy","✈️"],JXGKD:["HPPSC","🗺️"],
+  QFJOA:["Engineering Services Exam","🔧"],TPSBK:["Foundation NTSE","🏆"]
+};
+
+const teacherMap = new Map(), courseMap = new Map(), lectureMap = new Map();
+const S = { goalUid:null, goalName:null, teacher:null, tab:'popular', tOff:0, tTotal:0, allT:[], fromMC:false };
+
+const safeUrl = raw => { try { const u = new URL(String(raw || "")); return /^https?:$/.test(u.protocol) ? u.toString() : ""; } catch { return ""; } };
+const eH = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+const eJ = s => String(s).replace(/\\/g,"\\\\").replace(/'/g,"\\'");
+const $ = id => document.getElementById(id);
+
+async function proxyJson(url) {
+  const r = await fetch(`${WORKER}/proxy?url=${encodeURIComponent(url)}`);
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  return r.json();
+}
+async function extractMedia(idOrUrl) {
+  const r = await fetch(`${WORKER}/extract?url=${encodeURIComponent(idOrUrl)}`);
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  return r.json();
+}
+
+const toggleSB = () => { $("sb").classList.toggle("open"); $("sbo").classList.toggle("active"); };
+const closeSB = () => { $("sb").classList.remove("open"); $("sbo").classList.remove("active"); };
+
+const getMC = () => { try { return JSON.parse(localStorage.getItem("lt_mc") || "[]"); } catch { return []; } };
+const setMC = a => { localStorage.setItem("lt_mc", JSON.stringify(a)); badge(); };
+const isSaved = uid => getMC().some(b => b.uid === uid);
+const badge = () => { $("sbbadge").textContent = getMC().length; };
+const refreshBtns = () => document.querySelectorAll(".acb").forEach(b => {
+  const s = isSaved(b.dataset.uid);
+  b.textContent = s ? "✓ Added" : "+ My Course";
+  b.classList.toggle("saved", s);
+});
+function togC(uid, name, thumb) {
+  const list = getMC();
+  if (list.some(b => b.uid === uid)) setMC(list.filter(b => b.uid !== uid));
+  else { list.unshift({ uid, name, thumb: safeUrl(thumb) }); setMC(list); }
+  refreshBtns();
+}
+function remC(uid) { setMC(getMC().filter(b => b.uid !== uid)); refreshBtns(); renderMC(); }
+
+function renderMC() {
+  const list = getMC(), g = $("mcg");
+  $("mclbl").textContent = `${list.length} course${list.length !== 1 ? "s" : ""}`;
+  if (!list.length) { g.innerHTML = `<div class="empty"><div class="eic">📭</div>No saved courses yet.</div>`; return; }
+  g.innerHTML = list.map((b, i) => `
+    <div class="mcard" data-i="${i}">
+      <img class="mth" src="${eH(safeUrl(b.thumb))}" alt="${eH(b.name)}">
+      <button class="mrm" data-rm="${eH(b.uid)}">✕</button>
+      <div class="minfo"><h3>${eH(b.name)}</h3></div>
+    </div>`).join("");
+  g.querySelectorAll(".mcard").forEach(c => c.addEventListener("click", () => {
+    const it = list[Number(c.dataset.i)];
+    if (it) { S.fromMC = true; loadLec(it.uid, it.name, null); }
+  }));
+  g.querySelectorAll(".mrm").forEach(b => b.addEventListener("click", e => { e.stopPropagation(); remC(b.dataset.rm); }));
+}
+
+function renderGoals(f = "") {
+  const q = f.toLowerCase();
+  const en = Object.entries(GOALS).filter(([, v]) => v[0].toLowerCase().includes(q));
+  $("gg").innerHTML = en.length
+    ? en.map(([uid, [name, icon]]) => `<div class="gc" onclick="selGoal('${eJ(uid)}','${eJ(name)}')"><span class="gi">${icon}</span><span>${eH(name)}</span></div>`).join("")
+    : `<p class="nr">No goals found</p>`;
+}
+const filterGoals = inp => { $("gcl").classList.toggle("vis", !!inp.value); renderGoals(inp.value); };
+const clrGoal = () => { $("gsearch").value = ""; $("gcl").classList.remove("vis"); renderGoals(""); };
+
+async function selGoal(uid, name) {
+  Object.assign(S, { goalUid: uid, goalName: name, tOff: 0, tTotal: 0, allT: [] });
+  showView("teachers");
+  $("bc-t").innerHTML = `<a onclick="showView('home')">Goals</a> › <span>${eH(name)}</span>`;
+  $("tg").innerHTML = `<div class="spin"></div>`;
+  $("tlm").style.display = "none";
+  await fetchT();
+}
+
+function renderTG(list) {
+  teacherMap.clear();
+  if (!list.length) { $("tg").innerHTML = `<div class="empty"><div class="eic">🔍</div>No teachers found.</div>`; return; }
+  $("tg").innerHTML = list.map((e, i) => {
+    teacherMap.set(String(i), e);
+    const nm = `${e.first_name || ""} ${e.last_name || ""}`.trim();
+    const av = safeUrl(e.avatar_v2 || e.avatar_v1 || e.avatar || e.intro_photo || "");
+    const fol = parseInt(e.followers_count || 0, 10).toLocaleString();
+    return `<div class="tc" data-k="${i}">
+      <img class="tav" src="${eH(av)}" alt="${eH(nm)}" onerror="this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(nm)}&background=f4f6f8&color=f59e0b&size=70'">
+      <div class="tinfo"><h3>${eH(nm)}</h3><p>${eH(e.topics_display || "")}</p><div class="tfol">👥 ${fol} followers</div></div>
+    </div>`;
+  }).join("");
+  $("tg").querySelectorAll(".tc").forEach(c => c.addEventListener("click", () => {
+    const edu = teacherMap.get(c.dataset.k);
+    if (edu) selTeacher(edu);
+  }));
+}
+
+function filterTeachers(inp) {
+  const q = inp.value.toLowerCase();
+  $("tcl").classList.toggle("vis", !!q);
+  renderTG(q ? S.allT.filter(e =>
+    `${e.first_name || ""} ${e.last_name || ""}`.toLowerCase().includes(q) ||
+    (e.username || "").toLowerCase().includes(q) ||
+    (e.topics_display || "").toLowerCase().includes(q)
+  ) : S.allT);
+}
+const clrTeacher = () => { $("tsearch").value = ""; $("tcl").classList.remove("vis"); renderTG(S.allT); };
+
+async function fetchT() {
+  try {
+    const data = await proxyJson(`https://api-frontend.unacademy.com/api/v1/batch/lists/filter/?goal_uid=${encodeURIComponent(S.goalUid)}&limit=100&offset=${S.tOff}&type=0`);
+    const batches = data.results || [];
+    S.tTotal = data.count || 0;
+    S.tOff += batches.length;
+    const byUser = new Map(S.allT.map(x => [(x.username || "").toLowerCase(), x]));
+    batches.forEach(b => (b.authors || []).forEach(a => {
+      const un = (a.username || "").toLowerCase();
+      if (!un) return;
+      if (!byUser.has(un)) {
+        const entry = { ...a, topics_display: b.name || "", _batches: [b] };
+        byUser.set(un, entry);
+        S.allT.push(entry);
+      } else {
+        const ex = byUser.get(un);
+        if (!ex._batches.some(x => x.uid === b.uid)) ex._batches.push(b);
+      }
+    }));
+    renderTG(S.allT);
+    $("tlm").style.display = S.tOff < S.tTotal ? "block" : "none";
+  } catch (e) {
+    $("tg").innerHTML = `<div class="empty"><div class="eic">⚠️</div>Failed to load.<br><small>${eH(e.message)}</small><br><br><button class="lmb" onclick="fetchT()">Retry</button></div>`;
+  }
+}
+
+function selTeacher(edu) {
+  S.teacher = edu; S.tab = "popular";
+  showView("profile");
+  const nm = `${edu.first_name || ""} ${edu.last_name || ""}`.trim();
+  const av = safeUrl(edu.avatar_v2 || edu.avatar_v1 || edu.avatar || edu.intro_photo || "");
+  const intro = edu.bio || ((edu.credentials && edu.credentials["4"]) || []).map(c => c.title).join(" · ");
+  $("bc-p").innerHTML = `<a onclick="showView('home')">Goals</a> › <a onclick="showView('teachers')">${eH(S.goalName)}</a> › <span>${eH(nm)}</span>`;
+  $("ph").innerHTML = `<div class="pring"><img src="${eH(av)}" alt="${eH(nm)}" onerror="this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(nm)}&background=ffffff&color=f59e0b&size=120'"></div>
+    <div class="pname">${eH(nm)}</div>${intro ? `<div class="pintro">${eH(intro.slice(0, 260))}</div>` : ""}`;
+  $("tp").classList.add("active"); $("tl").classList.remove("active");
+  renderC();
+}
+
+function switchTab(tab) {
+  S.tab = tab;
+  $("tp").classList.toggle("active", tab === "popular");
+  $("tl").classList.toggle("active", tab === "latest");
+  renderC();
+}
+
+function renderC() {
+  courseMap.clear();
+  const raw = Array.isArray(S.teacher?._batches) ? [...S.teacher._batches] : [];
+  if (S.tab === "latest") raw.sort((a, b) => new Date(b.starts_at || 0) - new Date(a.starts_at || 0));
+  if (!raw.length) { $("cg").innerHTML = `<div class="empty"><div class="eic">📭</div>No courses/batches found.</div>`; return; }
+  $("cg").innerHTML = raw.map((b, i) => {
+    const c = { uid: b.uid, name: b.name || "Untitled", thumb: safeUrl(b.cover_photo || ""), lang: (b.languages?.[0]?.label) || "" };
+    courseMap.set(String(i), c);
+    const sv = isSaved(c.uid);
+    return `<div class="cc" data-k="${i}">
+      <img class="cth" src="${eH(c.thumb)}" alt="${eH(c.name)}">
+      <button class="acb ${sv ? "saved" : ""}" data-uid="${eH(c.uid)}" data-k="${i}">${sv ? "✓ Added" : "+ My Course"}</button>
+      <div class="ci"><h3>${eH(c.name)}</h3><div class="cm">${eH(c.uid)}${c.lang ? " · " + eH(c.lang) : ""}</div></div>
+    </div>`;
+  }).join("");
+  $("cg").querySelectorAll(".cc").forEach(card => card.addEventListener("click", () => {
+    const c = courseMap.get(card.dataset.k);
+    if (c) loadLec(c.uid, c.name, S.teacher);
+  }));
+  $("cg").querySelectorAll(".acb").forEach(btn => btn.addEventListener("click", e => {
+    e.stopPropagation();
+    const c = courseMap.get(btn.dataset.k);
+    if (c) togC(c.uid, c.name, c.thumb);
+  }));
+}
+
+async function loadLec(uid, name, teacher) {
+  showView("lectures");
+  const wasMC = S.fromMC; S.fromMC = false;
+  $("lbb").textContent = wasMC ? "← Back to My Courses" : "← Back to Courses";
+  $("lbb").onclick = () => showView(wasMC ? "mycourses" : "profile");
+  const tn = teacher ? `${teacher.first_name || ""} ${teacher.last_name || ""}`.trim() : "";
+  $("bc-l").innerHTML = wasMC
+    ? `<a onclick="showView('mycourses')">My Courses</a> › <span>${eH(name)}</span>`
+    : `<a onclick="showView('home')">Goals</a> › <a onclick="showView('teachers')">${eH(S.goalName)}</a> › <a onclick="showView('profile')">${eH(tn)}</a> › <span>${eH(name)}</span>`;
+  $("ll").innerHTML = `<div class="spin"></div>`;
+  lectureMap.clear();
+  try {
+    const data = await extractMedia(uid);
+    const items = Array.isArray(data.items) ? data.items : [];
+    if (!items.length) { $("ll").innerHTML = `<div class="empty"><div class="eic">📭</div>No public .webm lectures or PDFs found.</div>`; return; }
+    $("ll").innerHTML = items.map((it, i) => {
+      const title = (it.title || "Untitled").trim();
+      const vl = safeUrl(it.url || "");
+      const pdfs = it.pdfs || {};
+      const anno = safeUrl(it.pdfWithAnnotation || pdfs.withAnnotation || "");
+      const clean = safeUrl(it.pdfNoAnnotation || pdfs.noAnnotation || "");
+      const dpp = safeUrl(it.dppPdf || pdfs.dpp || "");
+      lectureMap.set(String(i), { url: vl, title });
+      const links = [];
+      if (vl) {
+        links.push(`<button class="bw" data-k="${i}">▶ Watch Online</button>`);
+        links.push(`<a class="bp" href="${eH(vl)}" target="_blank" rel="noopener">⬇ Download .webm</a>`);
+      }
+      if (anno) links.push(`<a class="bpdf" href="${eH(anno)}" target="_blank" rel="noopener">⬇ Notes PDF</a>`);
+      if (clean) links.push(`<a class="bpdf" href="${eH(clean)}" target="_blank" rel="noopener">⬇ Clean Slides PDF</a>`);
+      if (dpp) links.push(`<a class="bpdf" href="${eH(dpp)}" target="_blank" rel="noopener">⬇ DPP PDF</a>`);
+      return `<div class="lc">
+        <div class="lnum">LECTURE ${String(it.index || i + 1).padStart(2, "0")}</div>
+        <div class="lt">${eH(title)}</div>
+        <div class="lm">👤 ${eH(it.category || tn || "Unacademy")}</div>
+        <div class="la">${links.join("")}</div>
+      </div>`;
+    }).join("");
+    $("ll").querySelectorAll(".bw").forEach(b => b.addEventListener("click", () => {
+      const l = lectureMap.get(b.dataset.k);
+      if (l?.url) openVid(l.url, l.title);
+    }));
+  } catch (e) {
+    $("ll").innerHTML = `<div class="empty"><div class="eic">⚠️</div>Failed to load lectures.<br><small>${eH(e.message)}</small></div>`;
+  }
+}
+
+function openVid(url, title) {
+  const safe = safeUrl(url); if (!safe) return;
+  const vp = $("vplayer"); vp.src = safe;
+  $("vtitle").textContent = title;
+  $("vm").classList.add("active");
+  document.body.style.overflow = "hidden";
+  vp.play().catch(() => {});
+}
+function closeVid() {
+  const vp = $("vplayer"); vp.pause(); vp.removeAttribute("src"); vp.load();
+  $("vm").classList.remove("active");
+  document.body.style.overflow = "";
+}
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeVid(); });
+
+function showView(n) {
+  ["home","teachers","profile","lectures","mycourses"].forEach(v => $("view-" + v).style.display = v === n ? "block" : "none");
+  ["sbl-home","sbl-mc"].forEach(id => $(id).classList.remove("active"));
+  if (n === "home") $("sbl-home").classList.add("active");
+  if (n === "mycourses") { $("sbl-mc").classList.add("active"); renderMC(); }
+  window.scrollTo(0, 0);
+}
+
+const MOON = '<path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>';
+const SUN = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+const isDark = () => document.documentElement.getAttribute("data-theme") === "dark";
+function applyTheme(dark, persist = true) {
+  if (dark) document.documentElement.setAttribute("data-theme", "dark");
+  else document.documentElement.removeAttribute("data-theme");
+  if (persist) { try { localStorage.setItem("lt_theme", dark ? "dark" : "light"); } catch {} }
+  $("theme-icon").innerHTML = dark ? SUN : MOON;
+  $("sb-theme-icon").innerHTML = dark ? SUN : MOON;
+  $("sb-theme-state").textContent = dark ? "ON" : "OFF";
+}
+const toggleTheme = () => applyTheme(!isDark(), true);
+
+applyTheme(isDark(), false);
+renderGoals();
+badge();
+$("sbl-home").classList.add("active");
+</script>
+</body>
+</html>
